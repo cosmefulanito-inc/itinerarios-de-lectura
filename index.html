@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinerario personal de lectura</title>
+    <style>
+    .pl, .pl * { box-sizing: border-box; }
+    .pl summary::-webkit-details-marker { display: none; }
+    .pl .pl-chev { transition: transform .35s ease; }
+    .pl details[open] .pl-chev { transform: rotate(180deg); }
+    .pl .pl-det { transition: transform .25s ease, box-shadow .25s ease; }
+    .pl .pl-det:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(90,18,64,0.16) !important; }
+    .pl .pl-summary { transition: filter .2s ease; }
+    .pl .pl-summary:hover { filter: brightness(1.08); }
+    .pl .pl-summary:focus-visible { outline: 3px solid #f5d77a; outline-offset: -3px; }
+    .pl details[open] .pl-sello { animation: pl-sellar .55s cubic-bezier(.2,1.5,.45,1) both; }
+    @keyframes pl-sellar { 0% { transform: scale(1.9) rotate(-30deg); opacity: 0; } 100% { transform: scale(1) rotate(-12deg); opacity: 1; } }
+    .pl details[open] .pl-cont { animation: pl-aparecer .45s ease both; }
+    @keyframes pl-aparecer { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    .pl .pl-li { transition: color .2s ease, transform .2s ease; }
+    .pl .pl-li:hover { color: #b21168; transform: translateX(4px); }
+    .pl .pl-oscuro .pl-li:hover { color: #f5d77a; }
+    .pl .pl-avion { animation: pl-volar 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes pl-volar { 0%,100% { transform: translate(0,0) rotate(-6deg); } 50% { transform: translate(12px,-10px) rotate(6deg); } }
+    .pl .pl-planeta { animation: pl-flotar 6s ease-in-out infinite; }
+    @keyframes pl-flotar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .pl .pl-brillo { animation: pl-titilar 2.8s ease-in-out infinite; }
+    .pl .pl-brillo:nth-child(2n) { animation-delay: 1.1s; }
+    .pl .pl-brillo:nth-child(3n) { animation-delay: 1.9s; }
+    @keyframes pl-titilar { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+    .pl .pl-ruta { animation: pl-ruta 14s linear infinite; }
+    @keyframes pl-ruta { to { stroke-dashoffset: -200; } }
+    @keyframes pl-trazar { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
+    .pl details[open] .pl-camino { animation: pl-trazar 1.8s ease-in-out .2s both; }
+    .pl .pl-rama { transform-box: view-box; transform-origin: 300px 72px; }
+    @keyframes pl-abrir { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+    .pl details[open] .pl-rama { animation: pl-abrir 1s ease-out both; }
+    .pl details[open] .pl-rama:nth-child(1) { animation-delay: 2.0s; }
+    .pl details[open] .pl-rama:nth-child(2) { animation-delay: 2.2s; }
+    .pl details[open] .pl-rama:nth-child(3) { animation-delay: 2.4s; }
+    .pl details[open] .pl-rama:nth-child(4) { animation-delay: 2.6s; }
+    .pl details[open] .pl-rama:nth-child(5) { animation-delay: 2.8s; }
+    @media (max-width: 600px) {
+      .pl .pl-ilus { width: 150px !important; height: auto !important; margin: 0 auto; }
+      .pl .pl-hero { padding: 26px 20px !important; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pl *, .pl *::before { animation: none !important; transition: none !important; }
+    }
+    </style>
+</head>
+<body>
+   
+<div class="pl" style="width: 100%; max-width: 860px; margin: 0 auto; font-family: 'Ubuntu', sans-serif; color: #444;">
+
+    <div class="pl-hero" style="position: relative; overflow: hidden; border-radius: 18px; padding: 32px 34px; margin-bottom: 26px; color: #fff; background: repeating-radial-gradient(circle at 105% -10%, rgba(245,215,122,0.10) 0 1.5px, transparent 1.5px 16px), repeating-radial-gradient(circle at -10% 115%, rgba(255,255,255,0.07) 0 1.5px, transparent 1.5px 13px), linear-gradient(135deg, #4c0f37 0%, #7d1b5a 45%, #b21168 100%); box-shadow: 0 10px 30px rgba(76,15,55,0.30);">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+            <div style="flex: 1; min-width: 250px;">
+                <div style="display: inline-block; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; color: #f5d77a; border: 1px solid rgba(245,215,122,0.6); border-radius: 999px; padding: 4px 12px; margin-bottom: 14px;">Departamento de Lenguas</div>
+                <h2 style="margin: 0 0 12px 0; font-family: Georgia, 'Times New Roman', serif; font-size: 2.1rem; line-height: 1.15; color: #fff; letter-spacing: .5px;">Itinerario<br>de lectura</h2>
+                <p style="margin: 0 0 12px 0; font-size: 1.08rem; line-height: 1.5; font-weight: 500; color: #fff;">¿Llegaste hasta acá desde tu Pasaporte de Lecturas? ¡Bienvenidx! Acá vas a encontrar los destinos literarios que te recomendamos para cada año.</p>
+                <p style="margin: 0; font-size: 0.95rem; line-height: 1.5; font-style: italic; color: #f9d9ea;">¿Sos estudiante y te toca leer una novela para el segundo cuatrimestre? ¿Sos docente o no docente y buscás una lectura de verano? ¿Querés regalar un libro y no sabés cuál? Estas recomendaciones también son para vos.</p>
+            </div>
+            <svg class="pl-ilus" width="230" height="190" viewBox="0 0 230 190" aria-hidden="true" style="flex-shrink: 0;">
+            <g fill="#f5d77a">
+                <circle class="pl-brillo" cx="24" cy="26" r="2.2"/>
+                <circle class="pl-brillo" cx="96" cy="14" r="1.6"/>
+                <circle class="pl-brillo" cx="208" cy="22" r="2"/>
+                <circle class="pl-brillo" cx="60" cy="70" r="1.4"/>
+                <circle class="pl-brillo" cx="212" cy="120" r="1.6"/>
+                <path class="pl-brillo" d="M190 52 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z"/>
+                <path class="pl-brillo" d="M34 110 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z"/>
+            </g>
+            <path class="pl-ruta" d="M58 128 C 50 70, 110 40, 152 60" fill="none" stroke="#f5d77a" stroke-width="2" stroke-dasharray="5 7" opacity=".75"/>
+            <g class="pl-planeta">
+                <circle cx="158" cy="66" r="27" fill="#ee84ce"/>
+                <circle cx="149" cy="57" r="6" fill="#d84b9a" opacity=".7"/>
+                <circle cx="168" cy="77" r="4" fill="#d84b9a" opacity=".6"/>
+                <ellipse cx="158" cy="66" rx="46" ry="11" fill="none" stroke="#f5d77a" stroke-width="3" transform="rotate(-16 158 66)"/>            </g>
+            <g class="pl-avion">
+                <path d="M96 40 L128 30 L110 52 L108 43 Z" fill="#fff"/>
+                <path d="M108 43 L128 30 L112 47 Z" fill="#f3d3e6"/>
+            </g>
+            <g transform="translate(40 128)">
+                <path d="M0 8 Q37 -6 75 8 L75 52 Q37 38 0 52 Z" fill="#fff"/>
+                <path d="M75 8 Q113 -6 150 8 L150 52 Q113 38 75 52 Z" fill="#fdf2f8"/>
+                <path d="M75 8 V52" stroke="#d84b9a" stroke-width="2"/>
+                <g fill="none" stroke="#e7b8d3" stroke-width="2" stroke-linecap="round">
+                    <path d="M14 18 Q37 10 62 18"/><path d="M14 27 Q37 19 62 27"/><path d="M14 36 Q37 28 52 33"/>
+                    <path d="M88 18 Q113 10 136 18"/><path d="M88 27 Q113 19 136 27"/><path d="M88 36 Q105 30 122 34"/>
+                </g>
+            </g>
+        </svg>
+        </div>
+    </div>
+
+    <div style="margin: 0 0 18px 0; padding: 16px 20px; background: #fdfafc; border: 1px solid #ecdbe5; border-left: 4px solid #b21168; border-radius: 10px; font-size: 0.95rem; line-height: 1.6; color: #444;">
+        Las historias que marcamos con este ícono <span style="color: #b21168;">✦</span> contienen escenas que pueden resultar incómodas para leer en soledad. Podés conversar con tu docente antes o durante su lectura para determinar si ese libro es lo que estás buscando o no.
+    </div>
+
+    <details class="pl-det" style="background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(90,18,64,0.10); overflow: hidden; border: 1px solid #ecdbe5; margin-bottom: 18px;">
+        <summary class="pl-summary" style="padding: 16px 22px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(90deg, #b21168 0%, #d84b9a 100%); color: #fff;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <svg class="pl-sello" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="flex-shrink: 0; transform: rotate(-12deg);">
+                    <circle cx="31" cy="31" r="28" fill="rgba(255,255,255,.12)" stroke="#f5d77a" stroke-width="2.5"/>
+                    <circle cx="31" cy="31" r="22" fill="none" stroke="#f5d77a" stroke-width="1" stroke-dasharray="2 3"/>
+                    <text x="31" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fff">1°·2°</text>
+                    <text x="31" y="41" text-anchor="middle" font-family="Ubuntu, sans-serif" font-size="6.5" letter-spacing="1.5" fill="#f5d77a">ESCALA</text>
+                </svg>
+                <div>
+                    <div style="font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: #f5d77a; font-weight: 700;">Primera escala</div>
+                    <div style="font-weight: 700; font-size: 1.15rem; line-height: 1.3;">1° y 2° año: Primeros pasos</div>
+                </div>
+            </div>
+            <svg class="pl-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pl-cont" style="padding: 26px; line-height: 1.7; color: #444; background-color: #fdfafc; background-image: radial-gradient(rgba(178,17,104,0.07) 1px, transparent 1px); background-size: 18px 18px;">
+            <p style="margin-top: 0;"><strong style="color: #b21168;">¡Nos vamos de viaje hacia otros mundos!</strong></p>
+            <p>Nuestro Pasaporte de Lecturas nos abrirá las puertas para recorrer libremente diferentes destinos literarios. Es importante registrar cada texto visitado y nuestras impresiones; periódicamente lxs docentes les solicitarán sus pasaportes para revisarlos, validarlos y sellarlos.</p>
+            <h4 style="color: #b21168; border-bottom: 2px dotted #ee84ce; padding-bottom: 6px; margin: 24px 0 12px 0; font-size: 1.05rem;">Obras recomendadas (1° y 2° año)</h4>
+            <ul style="columns: 250px; column-gap: 32px; list-style: none; padding: 0; margin: 0; font-size: 0.98rem; line-height: 1.55;">
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Un mago de Terramar</em>, Ursula K. Le Guin</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Tiempo desarticulado</em>, Philip K. Dick</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Laberinto de muerte</em>, Philip K. Dick</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Vaqueros y trenzas</em>, Alma Maritano</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El visitante</em>, Alma Maritano</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los vecinos mueren en las novelas</em>, Sergio Aguirre</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Alicia en el país de las maravillas</em>, Lewis Carroll</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El niño envuelto</em>, Elsa Bornemann</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Papaíto piernas largas</em>, Jean Webster</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La invención de Morel</em>, Adolfo Bioy Casares</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>En la hierba alta</em>, Stephen King y Joe Hill</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Rosaura a las diez</em>, Marco Denevi</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El extraño caso del Dr. Jekyll y Mr. Hyde</em>, Robert L. Stevenson</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Crónicas marcianas</em>, Ray Bradbury</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Mitos griegos</em>, Mary Pope Osborne</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La guerra de los mundos</em>, Herbert George Wells</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Yo, robot</em>, Isaac Asimov</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La isla del tesoro</em>, Robert L. Stevenson</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Robinson Crusoe</em>, Daniel Defoe</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El príncipe y el mendigo</em>, Mark Twain</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El león, la bruja y el ropero</em>, C. S. Lewis</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Heartstopper</em>, Alice Oseman</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Yo, adolescente</em>, Zabo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cruzar la noche</em>, Alicia Barberis</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Prohibido suicidarse en primavera</em>, Alejandro Casona</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Un tren a Cartagena</em>, Sandra Matiasevich</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Frankenstein</em>, Mary Shelley</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Asesinato en el Orient Express</em>, Agatha Christie</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El señor de las moscas</em>, William Golding</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Ciudadano de la galaxia</em>, Robert Heinlein</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El juego de Ender</em>, Orson Scott Card</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La isla del doctor Moreau</em>, Herbert George Wells</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos</em>, Edgar Allan Poe</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos de terror</em> (colección GOLU)</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Viaje al centro de la tierra</em>, Julio Verne</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Octubre, un crimen</em>, Norma Huidobro</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La venganza de la vaca</em>, Sergio Aguirre</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La olla</em>, Plauto</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Aristóteles y Dante descubren los secretos del universo</em>, Benjamin Alire Sáenz</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Rebelión en la granja</em>, George Orwell</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos de la selva</em>, Horacio Quiroga</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El curioso incidente del perro a medianoche</em>, Mark Haddon</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cobalto</em>, Pablo De Santis</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos latinoamericanos</em> (Ed. La Estación)</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Elige tu propia aventura</em> (colección)</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El inventor de juegos</em>, Pablo De Santis</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La Ciudad de Cristal</em>, Isabel Greenberg</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Simple e imperfecto</em>, Juan Cruz Balián</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Naftalina</em>, Sole Otero</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Detectives en Palermo Viejo</em>, María Brandán Aráoz</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Mujercitas</em>, Louisa May Alcott</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La cabaña del tío Tom</em>, Harriet Beecher Stowe</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El misterio de los mutilados</em></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Heredero de las hadas</em>, Leo Batic</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Yo, Fútbol Club</em>, Daniel Basilio</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Desde el rincón</em>, Márgara Averbach</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Dos velas para el diablo</em>, Laura Gallego</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Donde los árboles cantan</em>, Laura Gallego</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La metamorfosis</em>, Franz Kafka</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Detente instante, eres tan bello</em>, Cristina Peri Rossi</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El candor del padre Brown</em>, G. K. Chesterton</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Momentos estelares de la humanidad</em>, Stefan Zweig</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El guardián en el centeno</em>, J. D. Salinger</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Un mundo feliz</em>, Aldous Huxley</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Voluntad de vivir manifestándose</em>, Reinaldo Arenas</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Escuela de magia</em>, Debra Doyle</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Dioses y héroes de la mitología griega</em>, Ana María Shua</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Mitos en acción 2</em>, Guillermo Cácharo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los fantasmas del Luxor</em>, Cristina Colombo</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="pl-det" style="background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(90,18,64,0.10); overflow: hidden; border: 1px solid #ecdbe5; margin-bottom: 18px;">
+        <summary class="pl-summary" style="padding: 16px 22px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(90deg, #6a1650 0%, #a8247a 100%); color: #fff;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <svg class="pl-sello" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="flex-shrink: 0; transform: rotate(-12deg);">
+                    <circle cx="31" cy="31" r="28" fill="rgba(255,255,255,.12)" stroke="#f5d77a" stroke-width="2.5"/>
+                    <circle cx="31" cy="31" r="22" fill="none" stroke="#f5d77a" stroke-width="1" stroke-dasharray="2 3"/>
+                    <text x="31" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fff">3°</text>
+                    <text x="31" y="41" text-anchor="middle" font-family="Ubuntu, sans-serif" font-size="6.5" letter-spacing="1.5" fill="#f5d77a">ESCALA</text>
+                </svg>
+                <div>
+                    <div style="font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: #f5d77a; font-weight: 700;">Segunda escala</div>
+                    <div style="font-weight: 700; font-size: 1.15rem; line-height: 1.3;">3° año: Novelas y cuentos a partir de los 16</div>
+                </div>
+            </div>
+            <svg class="pl-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pl-cont" style="padding: 26px; line-height: 1.7; color: #444; background: linear-gradient(180deg, #fbf3f8 0%, #fff 120px);">
+            <p style="margin-top: 0;">A las obras del Ciclo Básico, sumamos estos títulos:</p>
+            <ul style="columns: 250px; column-gap: 32px; list-style: none; padding: 0; margin: 0; font-size: 0.98rem; line-height: 1.55;">
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Las cosas que perdimos en el fuego</em>, Mariana Enriquez <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El sueño</em>, César Aira</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Distancia de rescate</em>, Samanta Schweblin</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Kentukis</em>, Samanta Schweblin</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos de la oficina</em>, Roberto Mariani</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La parábola del sembrador</em>, Octavia Butler</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Mil galletitas</em>, Diego Tomasi</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El juguete rabioso</em>, Roberto Arlt</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cometierra</em>, Dolores Reyes <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Elena sabe</em>, Claudia Piñeiro</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Las fuerzas extrañas</em>, Leopoldo Lugones</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El viento de la pampa</em>, Juan Ignacio Pisano</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Vathek</em>, William Beckford</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Las ventajas de ser invisible</em>, Stephen Chbosky</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los que aman, odian</em>, Silvina Ocampo y Adolfo Bioy Casares</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cita en la espesura</em>, Liliana Díaz Mindurry</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Pablo o la vida en las pampas</em>, Eduarda Mansilla</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Fahrenheit 451</em>, Ray Bradbury</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La segunda venida de Hilda Bustamante</em>, Salomé Esper</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los días del venado</em>, Liliana Bodoc</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El Eternauta</em>, H. G. Oesterheld y F. Solano López</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Bestiario</em>, Julio Cortázar</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>1984</em>, George Orwell</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El viento que arrasa</em>, Selva Almada</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Tu utopía</em>, Bora Chung</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="pl-det" style="background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(90,18,64,0.10); overflow: hidden; border: 1px solid #ecdbe5; margin-bottom: 18px;">
+        <summary class="pl-summary" style="padding: 16px 22px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%); color: #fff;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <svg class="pl-sello" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="flex-shrink: 0; transform: rotate(-12deg);">
+                    <circle cx="31" cy="31" r="28" fill="rgba(255,255,255,.12)" stroke="#f5d77a" stroke-width="2.5"/>
+                    <circle cx="31" cy="31" r="22" fill="none" stroke="#f5d77a" stroke-width="1" stroke-dasharray="2 3"/>
+                    <text x="31" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fff">4°</text>
+                    <text x="31" y="41" text-anchor="middle" font-family="Ubuntu, sans-serif" font-size="6.5" letter-spacing="1.5" fill="#f5d77a">ESCALA</text>
+                </svg>
+                <div>
+                    <div style="font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: #f5d77a; font-weight: 700;">Tercera escala</div>
+                    <div style="font-weight: 700; font-size: 1.15rem; line-height: 1.3;">4° año: Cuentos y novelas de Latinoamérica al mundo</div>
+                </div>
+            </div>
+            <svg class="pl-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pl-cont" style="padding: 26px; line-height: 1.7; color: #444; background: linear-gradient(180deg, #f2f6ff 0%, #fff 140px);">
+            <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 240px;">
+                    <h5 style="color: #1e3a8a; border-bottom: 2px dotted #93b4f5; padding-bottom: 6px; margin: 0 0 12px 0; font-size: 1rem;">Libros de cuentos</h5>
+                    <ul style=" list-style: none; padding: 0; margin: 0; font-size: 0.98rem; line-height: 1.55;">
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Antología de la literatura fantástica</em>, Jorge Luis Borges, Silvina Ocampo y Adolfo Bioy Casares</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El Aleph</em>, Jorge Luis Borges</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El llano en llamas</em>, Juan Rulfo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>El matrimonio de los peces rojos</em>, Guadalupe Nettel</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Final del juego</em>, Julio Cortázar</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La casa de los eucaliptus</em>, L. Lamberti <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La furia</em>, Silvina Ocampo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La lenta furia</em>, Fabio Morábito</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La máquina de pensar en Gladys</em>, Mario Levrero</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La máquina del bien y del mal</em>, Rodolfo Walsh</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La semana de colores</em>, Elena Garro</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La vía del futuro</em>, Edmundo Paz Soldán</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Las cosas que perdimos en el fuego</em>, Mariana Enriquez <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Las invitadas</em>, Silvina Ocampo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Nuestro mundo muerto</em>, Liliana Colanzi</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Pájaros en la boca</em>, Samanta Schweblin</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Tiempo destrozado</em>, Amparo Dávila</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Variaciones en rojo</em>, Rodolfo Walsh</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cuentos completos</em>, Leonora Carrington</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Ficciones</em>, Jorge Luis Borges</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Tres marcianos</em>, Sergio Bizzio</li>
+            </ul>
+                </div>
+                <div style="flex: 1; min-width: 240px;">
+                    <h5 style="color: #1e3a8a; border-bottom: 2px dotted #93b4f5; padding-bottom: 6px; margin: 0 0 12px 0; font-size: 1rem;">Novelas</h5>
+                    <ul style=" list-style: none; padding: 0; margin: 0; font-size: 0.98rem; line-height: 1.55;">
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Esta herida llena de peces</em>, Lorena Salazar Masso</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Crónica de una muerte anunciada</em>, Gabriel García Márquez</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La casa de los espíritus</em>, Isabel Allende <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La encomienda</em>, Margarita García Robayo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los que aman, odian</em>, Silvina Ocampo y Adolfo Bioy Casares</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Mi planta de naranja-lima</em>, José Mauro de Vasconcelos</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Pedro Páramo</em>, Juan Rulfo</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cosas que no existen más</em>, Sofía Castaño</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Te compré girasoles</em>, María Angélica Vicat</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cita en la espesura</em>, Liliana Díaz Mindurry</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La siesta</em>, Claudia Masin</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La ficción del ahorro</em>, Carmen M. Cáceres</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>La casa de los conejos</em>, Laura Alcoba</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los juegos del hambre</em>, Suzanne Collins</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Pablo o la vida en las pampas</em>, Eduarda Mansilla</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cometierra</em>, Dolores Reyes <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Popit</em>, Juanjo Conti</li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Los cautivos</em>, Martín Kohan <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+                <li class="pl-li" style="padding: 4px 0 4px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><em>Cadáver exquisito</em>, Agustina Bazterrica <span role="img" aria-label="Contiene escenas que pueden resultar incómodas" title="Contiene escenas que pueden resultar incómodas" style="color: #b21168;">✦</span></li>
+            </ul>
+                </div>
+            </div>
+            <div style="margin-top: 22px; padding: 16px 18px; background: #e8efff; border: 1px dashed #93b4f5; border-radius: 10px; font-size: 0.95rem;"><strong style="color: #1e3a8a;">También disponibles en la escuela:</strong><br>
+                <em>Cuentos de amor, de locura y de muerte</em>; <em>Cuentos de la oficina</em>; <em>Cuentos de terror</em>; <em>Cuentos duplicados</em>; <em>Cuentos fantásticos latinoamericanos</em>; <em>Cuentos japoneses</em>; <em>Relatos del piloto Pirx</em>; <em>Tres marcianos</em>.
+            </div>
+        </div>
+    </details>
+
+    <details class="pl-det" style="background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(90,18,64,0.10); overflow: hidden; border: 1px solid #ecdbe5; margin-bottom: 18px;">
+        <summary class="pl-summary" style="padding: 16px 22px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(90deg, #0b1020 0%, #312e81 100%); color: #fff;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <svg class="pl-sello" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="flex-shrink: 0; transform: rotate(-12deg);">
+                    <circle cx="31" cy="31" r="28" fill="rgba(255,255,255,.12)" stroke="#f5d77a" stroke-width="2.5"/>
+                    <circle cx="31" cy="31" r="22" fill="none" stroke="#f5d77a" stroke-width="1" stroke-dasharray="2 3"/>
+                    <text x="31" y="29" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#fff">5°·6°</text>
+                    <text x="31" y="41" text-anchor="middle" font-family="Ubuntu, sans-serif" font-size="6.5" letter-spacing="1.5" fill="#f5d77a">ESCALA</text>
+                </svg>
+                <div>
+                    <div style="font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: #f5d77a; font-weight: 700;">Casi llegando a destino...</div>
+                    <div style="font-weight: 700; font-size: 1.15rem; line-height: 1.3;">5° y 6° año: Ciencia (y) ficción</div>
+                </div>
+            </div>
+            <svg class="pl-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pl-cont pl-oscuro" style="padding: 26px; line-height: 1.7; color: #e5e7eb; background-color: #111827; background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 80px 120px, #f5d77a 50%, transparent 51%), radial-gradient(1.2px 1.2px at 150px 60px, #fff 50%, transparent 51%), radial-gradient(1px 1px at 200px 170px, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 120px 200px, #c7d2fe 50%, transparent 51%); background-size: 230px 230px;">
+            <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.98rem;">
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">E. T. A. Hoffmann:</strong> “El hombre de arena”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Octavia Butler:</strong> “Hija de sangre”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Leopoldo Lugones:</strong> “Yzur”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Isaac Asimov:</strong> “Robbie”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Michel Nieva:</strong> “El niño dengue”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Ken Liu:</strong> “Días de fantasma”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Jorge Luis Borges:</strong> “La biblioteca de Babel”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">José Luis González:</strong> “La noche que volvimos a ser gente”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Adelehin Ijasan:</strong> “Una pila de dioses petrificados”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">B. Pladek:</strong> “Contales una historia para que aprendan a ser buenas personas”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Ursula K. Le Guin:</strong> “Nueve vidas”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Bora Chung:</strong> “One More Kiss, Dear”</li>
+                <li class="pl-li" style="padding: 6px 0 6px 18px; position: relative; break-inside: avoid;"><span aria-hidden="true" style="position: absolute; left: 0; color: inherit; opacity: .55;">›</span><strong style="color: #f5d77a;">Edwin Abbott Abbott:</strong> <em>Planilandia: una novela de muchas dimensiones</em> (también titulada <em>Flatland</em>)</li>
+            </ul>
+        </div>
+    </details>
+
+    <details class="pl-det" style="background: #fff; border-radius: 14px; box-shadow: 0 6px 20px rgba(90,18,64,0.10); overflow: hidden; border: 1px solid #ecdbe5; margin-bottom: 18px;">
+        <summary class="pl-summary" style="padding: 16px 22px; cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(90deg, #92400e 0%, #d97706 100%); color: #fff;">
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <svg class="pl-sello" width="62" height="62" viewBox="0 0 62 62" aria-hidden="true" style="flex-shrink: 0; transform: rotate(-12deg);">
+                    <circle cx="31" cy="31" r="28" fill="rgba(255,255,255,.14)" stroke="#fde68a" stroke-width="2.5"/>
+                    <circle cx="31" cy="31" r="22" fill="none" stroke="#fde68a" stroke-width="1" stroke-dasharray="2 3"/>
+                    <path d="M31 15c-6 0-10.5 4.5-10.5 10.3C20.5 33 31 45 31 45s10.5-12 10.5-19.7C41.5 19.5 37 15 31 15z" fill="#fff"/>
+                    <path d="M27.5 22.5l7 7M34.5 22.5l-7 7" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <div style="font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; color: #f5d77a; font-weight: 700;">Último sello</div>
+                    <div style="font-weight: 700; font-size: 1.15rem; line-height: 1.3;">Destino final</div>
+                </div>
+            </div>
+            <svg class="pl-chev" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink: 0;"><path d="M6 9l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <div class="pl-cont" style="padding: 26px; line-height: 1.75; color: #4a3b2a; background-color: #fffaf0; background-image: radial-gradient(circle at 100% 0%, rgba(253,230,138,0.45), transparent 55%);">
+            <svg width="100%" height="156" viewBox="0 0 600 156" preserveAspectRatio="xMidYMid meet" aria-hidden="true" style="display: block; margin: 0 0 16px 0;">
+                <defs><radialGradient id="pl-fade" gradientUnits="userSpaceOnUse" cx="300" cy="72" r="250"><stop offset="0" stop-color="#d97706"/><stop offset=".55" stop-color="#d97706" stop-opacity=".75"/><stop offset="1" stop-color="#d97706" stop-opacity=".35"/></radialGradient>
+                    <marker id="pl-flecha" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M1.5 1.5 L8 5 L1.5 8.5" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/></marker></defs>
+                <path class="pl-camino" d="M14 112 C 70 60, 130 130, 190 96 S 260 56, 300 72" fill="none" stroke="#b45309" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="420" stroke-dashoffset="0"/>
+                <g fill="none" stroke="url(#pl-fade)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8" marker-end="url(#pl-flecha)">
+                    <path class="pl-rama" d="M300 72 C 290 40, 250 32, 234 14"/>
+                    <path class="pl-rama" d="M300 72 C 330 36, 380 52, 412 28 S 470 20, 500 26"/>
+                    <path class="pl-rama" d="M300 72 C 370 80, 410 50, 470 66 S 550 88, 580 72"/>
+                    <path class="pl-rama" d="M300 72 C 350 120, 420 96, 470 128 S 525 144, 552 138"/>
+                    <path class="pl-rama" d="M300 72 C 310 110, 282 124, 298 144"/>
+                </g>
+                <circle cx="300" cy="72" r="7" fill="#b45309" stroke="#fffaf0" stroke-width="3"/>
+                <text x="300" y="100" text-anchor="end" dx="-14" font-family="Ubuntu, sans-serif" font-size="12" fill="#92400e">vos estás acá</text>
+            </svg>
+            <p style="margin-top: 0;"><strong style="color: #b45309; font-size: 1.1rem;">¿Creíste que la literatura tenía un fin? Pues felizmente no es así.</strong></p>
+            <p>Si ya agotaste las páginas de tu pasaporte de lecturas en primer año y seguiste avanzando hasta llegar a tu último año de secundaria, te toca descubrir que esto es tan solo el comienzo de un recorrido sin rumbo fijo que te va a permitir conocer tu propio mundo, uno lleno de diálogos intrigantes, descripciones inútiles, anticipaciones y recuerdos, acciones y desvíos, emociones y silencios interrumpidos.</p>
+            <blockquote style="margin: 24px 0; padding: 14px 22px; border-left: 4px solid #d97706; background: rgba(253,230,138,0.25); border-radius: 0 10px 10px 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1.2rem; line-height: 1.5; color: #78350f;">
+                «La ficción permite revelar capas de una misma y de la realidad que en la vida cotidiana permanecen ocultas».
+                <footer style="margin-top: 8px; font-family: 'Ubuntu', sans-serif; font-style: normal; font-size: 0.9rem; color: #92400e;">— Liliana Heker</footer>
+            </blockquote>
+            <p>Leer no nos hace dueños de las palabras, pero sí nos enseña a ser libres. Nadie te obligará ya a leer, será lo que vos elijas. Nos alegra haberte acompañado hasta acá.</p>
+            <p style="margin-bottom: 0;"><strong style="color: #b45309;">¡Ahora te toca seguir por tu cuenta por los caminos que construyas!</strong></p>
+        </div>
+    </details>
+
+</div>
+
+
+</body>
+</html>
